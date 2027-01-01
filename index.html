@@ -6901,5 +6901,34 @@
     sync();
   })();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    push,
+    get,
+    update,
+    remove
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBSZp_KGvfAtWSXLTneHrFPBSIFmIg4sgw",
+    authDomain: "extended-eta.firebaseapp.com",
+    databaseURL: "https://extended-eta-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "extended-eta",
+    storageBucket: "extended-eta.firebasestorage.app",
+    messagingSenderId: "651276926919",
+    appId: "1:651276926919:web:6fb5e585d1af701d43e3e2",
+    measurementId: "G-1VFYG3PBRH"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.etaDatabase = db;
+  window.etaFirebase = { ref, push, get, update, remove };
+
+  console.log("Firebase Realtime Database connected!");
 </body>
 </html>
